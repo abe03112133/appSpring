@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Spring Boot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 32px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+<h1>SpringApp</h1>
+
+<button onclick="datos()">Mostrar datos</button>
+
+<div id="resultado"></div>
+
+<script>
+    function datos() {
+        fetch('/app1')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('resultado').innerHTML = data;
+            })
+            .catch(error => {
+                document.getElementById('resultado').innerHTML =
+                    'Error: ' + error;
+            });
+    }
+</script>
+</body>
+</html>
